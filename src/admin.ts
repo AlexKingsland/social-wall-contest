@@ -30,7 +30,7 @@ async function isAdmin(req: Request, env: Env) {
 
 function page(env: Env, title: string, body: Raw) {
   return htmlResponse(html`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>${title} · Admin</title><link rel="stylesheet" href="/site.css?v=1"></head>
+<meta name="robots" content="noindex"><title>${title} · Admin</title><link rel="icon" href="/favicon-32.png" type="image/png"><link rel="stylesheet" href="/site.css?v=2"></head>
 <body class="admin"><header class="top"><a class="brand" href="/admin"><span class="brand__mark" aria-hidden="true"></span>${env.SITE_NAME || "Social Wall"} admin</a>
 <nav class="nav"><a href="/admin">Weeks</a><a href="/admin/reports">Reports</a><a href="/wall" target="_blank">View site</a>
 <form method="post" action="/admin/logout" class="inline"><button class="link" type="submit">Log out</button></form></nav></header>
@@ -39,7 +39,7 @@ function page(env: Env, title: string, body: Raw) {
 
 function loginPage(env: Env, error = "") {
   return htmlResponse(html`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Admin login</title><link rel="stylesheet" href="/site.css?v=1"></head>
+<meta name="robots" content="noindex"><title>Admin login</title><link rel="icon" href="/favicon-32.png" type="image/png"><link rel="stylesheet" href="/site.css?v=2"></head>
 <body class="admin"><main class="login"><h1>${env.SITE_NAME || "Social Wall"} admin</h1>
 ${env.ADMIN_PASSWORD ? "" : html`<p class="form__error">ADMIN_PASSWORD isn't set, so admin is locked. Set it with: npx wrangler secret put ADMIN_PASSWORD</p>`}
 <form method="post" action="/admin/login" class="form"><label class="field"><span>Password</span><input type="password" name="password" autocomplete="current-password" required autofocus></label>

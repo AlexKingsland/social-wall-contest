@@ -17,7 +17,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "contest"
-database_id = "REPLACE_WITH_D1_ID"   # npm run setup fills this in
+database_id = "d5b43c15-6411-460e-b49d-1cdf563b8dae"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
@@ -26,6 +26,7 @@ bucket_name = "social-wall-contest-media"
 
 [vars]
 SITE_NAME = "Social Wall"
+SITE_URL = "https://socialwallapp.com"
 INSTAGRAM_HANDLE = ""          # your IG handle without @
 SPONSOR_NAME = ""              # your business's legal name (official rules)
 CONTACT_EMAIL = ""

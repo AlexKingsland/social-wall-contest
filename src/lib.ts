@@ -3,6 +3,8 @@ export interface Env {
   MEDIA: R2Bucket;
   ASSETS: Fetcher;
   SITE_NAME: string;
+  /** https://socialwallapp.com — for share previews (absolute links) */
+  SITE_URL?: string;
   /** Your Instagram handle, without @ (header link, rules, claim instructions) */
   INSTAGRAM_HANDLE: string;
   /** Who runs the contest, for the official rules (your business's legal name) */

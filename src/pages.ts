@@ -1,7 +1,7 @@
 import { approvedPosts, currentWeek, mediaUrl, nextWeek, votedIds, weekState, winners, type Post, type Week } from "./data";
 import { deviceId, fmtDate, fmtDateTime, html, htmlResponse, raw, type Env, type Raw } from "./lib";
 
-const VERSION = "1"; // bump to bust the CSS/JS cache
+const VERSION = "2"; // bump to bust the CSS/JS cache
 
 export function layout(env: Env, opts: { title: string; description?: string; active?: string; body: Raw; image?: string; scripts?: Raw }) {
   const site = env.SITE_NAME || "Social Wall";
@@ -17,9 +17,10 @@ export function layout(env: Env, opts: { title: string; description?: string; ac
 <meta property="og:title" content="${opts.title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="website">
-${opts.image ? html`<meta property="og:image" content="${opts.image}">` : ""}
+<meta property="og:image" content="${opts.image || `${env.SITE_URL || ""}/icon-512.png`}">
 <meta name="theme-color" content="#f4f1ec">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/site.css?v=${VERSION}">
 </head>
 <body>
