@@ -1,0 +1,38 @@
+name = "social-wall-contest"
+main = "src/index.ts"
+compatibility_date = "2026-11-20"
+workers_dev = true
+
+# socialwallapp.com → this Worker. `wrangler deploy` creates the DNS records.
+routes = [
+  { pattern = "socialwallapp.com", custom_domain = true },
+  { pattern = "www.socialwallapp.com", custom_domain = true },
+]
+
+# CSS, JS, the wall bundle and icons. Everything else goes to the Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "contest"
+database_id = "REPLACE_WITH_D1_ID"   # npm run setup fills this in
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "social-wall-contest-media"
+
+[vars]
+SITE_NAME = "Social Wall"
+INSTAGRAM_HANDLE = ""          # your IG handle without @
+SPONSOR_NAME = ""              # your business's legal name (official rules)
+CONTACT_EMAIL = ""
+TURNSTILE_SITE_KEY = ""        # from Cloudflare → Turnstile; empty = no bot check
+MODERATION = "review"          # "review": you approve each photo · "auto": live at once
+
+[observability]
+enabled = true
+
+# Secrets (npx wrangler secret put NAME): ADMIN_PASSWORD, SESSION_SECRET, TURNSTILE_SECRET

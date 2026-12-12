@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npm run dev`. Never commit .dev.vars.
+ADMIN_PASSWORD=change-me
+SESSION_SECRET=any-long-random-string
+# Leave TURNSTILE_SECRET out locally to skip bot checks
