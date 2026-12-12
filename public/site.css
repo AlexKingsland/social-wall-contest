@@ -74,7 +74,7 @@ p{margin:0}
 .section h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
 
 /* leaderboard */
-.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.board{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 .board__item{display:grid;grid-template-columns:28px 64px 1fr auto;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border-radius:16px;border:1px solid var(--line)}
 .board__item--winner{border-color:#f5c451;box-shadow:0 0 0 3px #fff1c9}
 .board__rank{font-weight:800;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
