@@ -281,8 +281,12 @@ try {
   // enter the wall, open a post, vote in the viewer
   await page.waitForSelector(".ugme-canvas__gl", { timeout: 30000 });
   await page.waitForTimeout(2000);
+  check("no 'Upload yours' button on the wall (the page's button is the way in)", !(await page.$(".ugme-canvas .ugme-bar__share, .ugme-canvas a[href*='/enter']")));
   await page.click(".ugme-enter");
   await page.waitForTimeout(900);
+  const exitBtn = await page.$(".ugme-canvas__exit");
+  check("full screen: exit is an ✕ button (labelled for screen readers), no upload button", !!exitBtn && (await exitBtn.innerText()).trim() === "" && (await exitBtn.getAttribute("aria-label")) === "Exit full screen" && !(await page.$(".ugme-canvas a[href*='/enter']")));
+  await page.screenshot({ path: `${OUT}/fullscreen.png` });
   const box = await page.locator(".ugme-canvas__gl").boundingBox();
   let opened = false;
   for (let y = box.y + 120; y < box.y + box.height - 80 && !opened; y += 60)

@@ -556,11 +556,11 @@ export function UgmeCanvasApp({ options, root }: { options: CanvasOptions; root:
               <div className={`ugme-canvas__fsnote ugme-canvas__fsnote--bottom${fsNote ? "" : " ugme-canvas__fsnote--hidden"}`} role="status">
                 {touch ? (
                   <>
-                    You’re in full screen · tap <b>Exit</b> to leave
+                    You’re in full screen · tap <b>✕</b> to leave
                   </>
                 ) : (
                   <>
-                    You’re in full screen · click <b>Exit</b> or press <b>Esc</b> to leave
+                    You’re in full screen · click <b>✕</b> or press <b>Esc</b> to leave
                   </>
                 )}
               </div>
@@ -571,11 +571,8 @@ export function UgmeCanvasApp({ options, root }: { options: CanvasOptions; root:
                     <span>{options.shareLabel || "Get featured"}</span>
                   </a>
                 )}
-                <button type="button" className="ugme-canvas__exit" onClick={leave}>
+                <button type="button" className="ugme-canvas__exit ugme-canvas__exit--icon" onClick={leave} aria-label="Exit full screen" title="Exit full screen">
                   <CloseIcon />
-                  <span>
-                    Exit<span className="ugme-canvas__long"> full screen</span>
-                  </span>
                 </button>
               </div>
             </>

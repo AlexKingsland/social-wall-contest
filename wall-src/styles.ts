@@ -49,6 +49,8 @@ export const CSS = `
   box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;
   animation:ugme-exit-in .35s .25s backwards ease-out,ugme-exit-ping 1.4s .6s 2 ease-out}
 .ugme-canvas__exit svg{width:15px;height:15px;transition:transform .25s ease}
+.ugme-canvas .ugme-canvas__exit--icon{width:44px;height:44px;padding:0!important;justify-content:center;border-radius:50%}
+.ugme-canvas .ugme-canvas__exit--icon svg{width:18px;height:18px}
 .ugme-canvas__exit:hover,.ugme-canvas__exit:focus-visible{transform:translateY(-2px) scale(1.08);box-shadow:0 12px 28px rgba(0,0,0,.35),0 0 0 4px rgba(255,255,255,.7)}
 .ugme-canvas__exit:hover svg{transform:rotate(90deg)}
 .ugme-canvas__exit:active{transform:translateY(0) scale(.97)}

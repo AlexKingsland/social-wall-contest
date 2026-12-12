@@ -1,7 +1,7 @@
 import { approvedPosts, currentWeek, mediaUrl, nextWeek, votedIds, weekState, winners, type Post, type Week } from "./data";
 import { deviceId, fmtDate, fmtDateTime, html, htmlResponse, raw, type Env, type Raw } from "./lib";
 
-const VERSION = "2"; // bump to bust the CSS/JS cache
+const VERSION = "3"; // bump to bust the CSS/JS cache
 
 export function layout(env: Env, opts: { title: string; description?: string; active?: string; body: Raw; image?: string; scripts?: Raw }) {
   const site = env.SITE_NAME || "Social Wall";
@@ -168,8 +168,6 @@ export async function wallPage(req: Request, env: Env, week: Week | null) {
   <div id="wall" class="wall"
     data-endpoint="/api/weeks/${week.slug}/posts"
     data-wall="${week.slug}"
-    data-share-url="${open ? `/wall/${week.slug}/enter` : ""}"
-    data-share-label="Upload yours"
     ${open ? html`data-vote-url="/api/weeks/${week.slug}/vote"` : ""}
     data-report-url="/api/report"
     data-background="#ffffff"
